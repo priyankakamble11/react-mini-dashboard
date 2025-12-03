@@ -17,7 +17,7 @@ function App() {
         setLoading(false);
       })
       .catch(() => {
-        setError("डेटा लोड करण्यात समस्या आली");
+        setError("data loading");
         setLoading(false);
       });
   }, []);
@@ -34,20 +34,20 @@ function App() {
       <div className="filters">
         <input
           type="text"
-          placeholder="शोधा..."
+          placeholder="search..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
 
         <select onChange={(e) => setCategoryFilter(e.target.value)}>
-          <option value="">सर्व Category</option>
+          <option value="">All Category</option>
           {Array.from(new Set(products.map(p => p.category))).map(cat => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
         </select>
       </div>
 
-      {loading && <p className="loading">लोड होत आहे...</p>}
+      {loading && <p className="loading...</p>}
       {error && <p className="error">{error}</p>}
 
       <div className="grid">
